@@ -92,7 +92,7 @@ export const Avatars = new class {
 		saveCustomAvatars(instant);
 	}
 	src(avatar: AvatarID) {
-		if (avatar.includes('.')) return '';
+		if (avatar.includes('.')) return `/avatars/${avatar}`;
 		const avatarUrl = avatar.startsWith('#') ? `trainers-custom/${avatar.slice(1)}.png` : `trainers/${avatar}.png`;
 		return `https://${Config.routes.client}/sprites/${avatarUrl}`;
 	}
@@ -124,7 +124,6 @@ export const Avatars = new class {
 	}
 	img(avatar: AvatarID, noAlt?: boolean) {
 		const src = Avatars.src(avatar);
-		if (!src) return <strong><code>{avatar}</code></strong>;
 		return <img
 			src={src} alt={noAlt ? '' : avatar} width="80" height="80" class="pixelated" style={{ verticalAlign: 'middle' }}
 		/>;

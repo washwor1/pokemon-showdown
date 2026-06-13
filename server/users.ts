@@ -966,7 +966,7 @@ export class User extends Chat.MessageContext {
 			inviteOnlyNextBattle: this.battleSettings.inviteOnly,
 			language: this.language,
 		};
-		return `|updateuser|${this.getIdentityWithStatus()}|${named}|${this.avatar}|${JSON.stringify(settings)}`;
+		return `|updateuser|${this.getIdentityWithStatus()}|${named}|${avatarForClient(this.avatar)}|${JSON.stringify(settings)}`;
 	}
 	update() {
 		this.send(this.getUpdateuserText());
@@ -1744,6 +1744,13 @@ const users = new Map<ID, User>();
 const prevUsers = new Map<ID, ID>();
 let numUsers = 0;
 
+function avatarForClient(avatar: string | number) {
+	if (typeof avatar === 'string' && avatar.includes('.')) {
+		return `/avatars/${avatar}`;
+	}
+	return avatar;
+}
+
 export const Users = {
 	delete: deleteUser,
 	move,
@@ -1757,6 +1764,7 @@ export const Users = {
 	findUsers,
 	Auth,
 	Avatars: null as typeof import('./chat-commands/avatars').Avatars | null,
+	avatarForClient,
 	globalAuth,
 	isUsernameKnown,
 	isUsername,

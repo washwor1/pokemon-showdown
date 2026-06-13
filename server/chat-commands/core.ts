@@ -64,7 +64,7 @@ export const crqHandlers: { [k: string]: Chat.CRQHandler } = {
 			id: target,
 			userid: targetUser.id,
 			name: targetUser.name,
-			avatar: targetUser.avatar,
+			avatar: Users.avatarForClient(targetUser.avatar),
 			group,
 			customgroup: sectionleader ? "Section Leader" : undefined,
 			autoconfirmed: targetUser.autoconfirmed ? true : undefined,

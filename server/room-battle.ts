@@ -989,7 +989,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		}
 		const options = {
 			name: user.name,
-			avatar: user.avatar,
+			avatar: Users.avatarForClient(user.avatar),
 		};
 		void this.stream.write(`>player ${player.slot} ` + JSON.stringify(options));
 	}
@@ -998,7 +998,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		if (player && !player.active) {
 			player.active = true;
 			this.timer.checkActivity();
-			this.room.add(`|player|${player.slot}|${user.name}|${user.avatar}|`);
+			this.room.add(`|player|${player.slot}|${user.name}|${Users.avatarForClient(user.avatar)}|`);
 			Chat.runHandlers('onBattleJoin', player.slot, user, this);
 		}
 	}
@@ -1156,13 +1156,13 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			player.knownActive = true;
 			const options = {
 				name: player.name,
-				avatar: user.avatar,
+				avatar: Users.avatarForClient(user.avatar),
 				team: playerOpts?.team,
 			};
 			void this.stream.write(`>player ${slot} ` + JSON.stringify(options));
 			if (playerOpts) player.hasTeam = true;
 
-			this.room.add(`|player|${slot}|${player.name}|${user.avatar}|`);
+			this.room.add(`|player|${slot}|${player.name}|${Users.avatarForClient(user.avatar)}|`);
 			Chat.runHandlers('onBattleJoin', slot as string, user, this);
 		} else {
 			player.active = false;
